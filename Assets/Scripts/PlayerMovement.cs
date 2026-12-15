@@ -1,21 +1,27 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Walks the player in the direction the camera is facing.
+/// </summary>
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private InputActionReference moveAction;
-    [SerializeField] private float walkSpeed = 3f;
+    [Tooltip("The input action that moves the player.")]
+    [SerializeField] private InputActionReference _moveAction;
 
-    private CharacterController controller;
+    [Tooltip("How fast the player walks, in meters per second.")]
+    [SerializeField] private float _walkSpeed = 3f;
 
-    void Awake()
+    private CharacterController _characterController;
+
+    private void Awake()
     {
-        controller = GetComponent<CharacterController>();
+        _characterController = GetComponent<CharacterController>();
     }
 
-    void Update()
+    private void Update()
     {
-        Vector2 input = moveAction.action.ReadValue<Vector2>();
+        Vector2 input = _moveAction.action.ReadValue<Vector2>();
 
         // Flatten the camera's facing onto the ground, so looking up or down
         // doesn't slow the player or push them into the floor.
@@ -27,6 +33,6 @@ public class PlayerMovement : MonoBehaviour
         right.Normalize();
 
         Vector3 direction = forward * input.y + right * input.x;
-        controller.SimpleMove(direction * walkSpeed);
+        _characterController.SimpleMove(direction * _walkSpeed);
     }
 }
